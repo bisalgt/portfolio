@@ -19,29 +19,22 @@ def home():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    # request.cookies['csrf_token'] = generate_token()
-    
-    print('begining of request', request.cookies, '-----')
+    print(request.cookies, 'begining of req')
     if request.method == "POST":
-      #   print(request.sessions)
-      #  print(dir(request))
-        print('form data---------', request.form)
-        print(request.form['csrf_token'],  request.cookies['csrf_token'], 'cookie data')
+        print(request.form, 'beginig of post', request.cookies)
         if request.form['csrf_token'] != request.cookies['csrf_token']:
-            # abort('403')
-            # abort(Response('error occured'))
-            print(request.form['csrf_token'], request.cookies,'----')
             resp = make_response('invalid token for validation', 403)
             resp.delete_cookie('csrf_token')
             return resp
         resp = make_response(redirect(url_for('home')))
         resp.delete_cookie('csrf_token')
         return resp
-    resp = make_response(render_template('login.html'))
     token = generate_token()
+    resp = make_response(render_template('login.html', csrf_token=token))
+    
     resp.set_cookie('csrf_token', token)
+    
     print('end of get req', '----', token)
-    # print(dir(resp))
     return resp
 
 
