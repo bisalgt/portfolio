@@ -1,4 +1,7 @@
-from flask import Flask , g, render_template, redirect, request, make_response, url_for, abort, Response
+from flask import Flask , g, render_template, redirect, request, make_response, url_for, abort, Response, flash
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from user_db import db
 
 app = Flask(__name__)
 
@@ -15,6 +18,7 @@ def generate_token():
 
 @app.route('/')
 def home():
+    flash('home page')
     return render_template('home.html')
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -26,6 +30,18 @@ def login():
             resp = make_response('invalid token for validation', 403)
             resp.delete_cookie('csrf_token')
             return resp
+        cur, conn = db()
+        username = request.form['username']
+        password = generate_password_hash(request.form['password'])
+        cur.execute('INSERT INTO persons (username, password) VALUES(%s, %s)', (username, password))
+        print(username, password)
+        cur.execute('SELECT * FROM persons WHERE username = %s and password = %s', (username, password))
+        users = cur.fetchall()
+        # print(dir(conn))
+        conn.commit()
+        conn.close()
+        print(users,'-------')
+
         resp = make_response(redirect(url_for('home')))
         resp.delete_cookie('csrf_token')
         return resp
@@ -40,6 +56,18 @@ def login():
 
 @app.route('/register')
 def register():
+    if request.method == 'POST':
+        username  = request.form['username']
+        email = request.form['email']
+        password = request.form['password']
+        confirm_password = request.form['confirm_password']
+        if password != confirm_password:
+            flash('password field didnot match')
+            return render_template('register.html')
+        cur, conn = db()
+        cur.execute('INSERT INTO new_users (username, email, password) VALUES(%s, %s, %s)', (username, email, generate_password_hash(password)))
+        flash(f'successfully created new user {username}')
+        return redirect(url_for('home'))
     return render_template('register.html')
 
 

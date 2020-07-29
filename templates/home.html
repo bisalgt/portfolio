@@ -3,6 +3,11 @@
 
 <br>
 
+{% if get_flashed_messages() %}
+    {{ get_flashed_messages() }}
+{% endif %}
+
+<br><br>
 <a href="{{ url_for('login')}}"> Login </a>
 
 <a href="{{ url_for('logout')}}"> Logout </a>
