@@ -4,6 +4,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from user_db import db
 
 app = Flask(__name__)
+app.secret_key = b'this is skey'
 
 
 import random
@@ -54,7 +55,7 @@ def login():
     return resp
 
 
-@app.route('/register')
+@app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
         username  = request.form['username']
@@ -63,9 +64,13 @@ def register():
         confirm_password = request.form['confirm_password']
         if password != confirm_password:
             flash('password field didnot match')
-            return render_template('register.html')
+            print(request.form)
+            request.form = None
+            return redirect(url_for('register'))
         cur, conn = db()
         cur.execute('INSERT INTO new_users (username, email, password) VALUES(%s, %s, %s)', (username, email, generate_password_hash(password)))
+        conn.commit()
+        conn.close()
         flash(f'successfully created new user {username}')
         return redirect(url_for('home'))
     return render_template('register.html')
