@@ -33,15 +33,17 @@ def login():
             return resp
         cur, conn = db()
         username = request.form['username']
-        password = generate_password_hash(request.form['password'])
-        cur.execute('INSERT INTO persons (username, password) VALUES(%s, %s)', (username, password))
-        print(username, password)
-        cur.execute('SELECT * FROM persons WHERE username = %s and password = %s', (username, password))
-        users = cur.fetchall()
+        password = request.form['password']
+        print(password)
+        cur.execute('SELECT * FROM new_users WHERE username = %s', (username, ))
+        users = cur.fetchone()
         # print(dir(conn))
-        conn.commit()
-        conn.close()
-        print(users,'-------')
+        print()
+        print(users[3],'-------')
+        if check_password_hash(users[3], password):
+            flash('pasword matched')
+        else:
+            flash('not match password')
 
         resp = make_response(redirect(url_for('home')))
         resp.delete_cookie('csrf_token')
@@ -60,15 +62,16 @@ def register():
     if request.method == 'POST':
         username  = request.form['username']
         email = request.form['email']
-        password = request.form['password']
+        password = generate_password_hash(request.form['password'])
+        print('pasword', password)
         confirm_password = request.form['confirm_password']
-        if password != confirm_password:
+        if request.form['password'] != request.form['confirm_password']:
             flash('password field didnot match')
             print(request.form)
             request.form = None
             return redirect(url_for('register'))
         cur, conn = db()
-        cur.execute('INSERT INTO new_users (username, email, password) VALUES(%s, %s, %s)', (username, email, generate_password_hash(password)))
+        cur.execute('INSERT INTO new_users (username, email, password) VALUES(%s, %s, %s)', (username, email, password))
         conn.commit()
         conn.close()
         flash(f'successfully created new user {username}')
