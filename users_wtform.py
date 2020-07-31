@@ -24,6 +24,7 @@ app.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegistrationForm(request.form)
     if request.method == 'POST' and form.validate():
-        user = User(form.username.data, form.email.data, form.password.data)
+        print(form.username, form.email, form.password)
+        # user = User(form.username.data, form.email.data, form.password.data)
         return redirect(url_for('login'))
     return render_template('register.html', form=form)
