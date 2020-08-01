@@ -1,15 +1,17 @@
 from flask import Flask, request, redirect, render_template, url_for
-
-from flask_wtf import FlaskForm
+import os
+from flask_wtf import FlaskForm, RecaptchaField
 from flask_wtf.file import FileField, FileRequired, FileAllowed
 from werkzeug.utils import secure_filename
 
-app = Flask(__name__)
+app = Flask(__name__, instance_path='/home/bishal/Projects/portfolio')
 
 app.config['SECRET_KEY'] = 'secret key value'
-
+app.config['RECAPTCHA_PUBLIC_KEY'] = '6LeYIbsSAAAAACRPIllxA7wvXjIE411PfdB2gt2J'
+app.config['RECAPTCHA_PRIVATE_KEY'] = '6LeYIbsSAAAAAJezaIq3Ft_hSTo0YtyeFG-JgRtu'
 class PhotoForm(FlaskForm):
-    photo = FileField(validators=[FileRequired()])
+    photo = FileField(validators=[FileRequired(), FileAllowed(['jpg',], 'Jpg file only!!')])
+    recaptcha = RecaptchaField()
 
 @app.route('/')
 def index():
@@ -19,6 +21,7 @@ def index():
 def upload():
     form = PhotoForm()
     print('here')
+    print(app.instance_path)
     if request.method == 'POST':
         print('post req')
         print(form.validate(), form.validate_on_submit())
