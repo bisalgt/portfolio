@@ -11,12 +11,6 @@ class RegistrationForm(Form):
     accept_tos = BooleanField('I accept the TOS', [validators.DataRequired()])
 
 
-class User(object):
-    def __init__(self, username, email, password):
-        self.username = username
-        self.email = email
-        self.password = password
-        print(f'{self.username} has {self.email}')
 
 
 
@@ -25,6 +19,5 @@ def register():
     form = RegistrationForm(request.form)
     if request.method == 'POST' and form.validate():
         print(form.username, form.email, form.password)
-        # user = User(form.username.data, form.email.data, form.password.data)
         return redirect(url_for('login'))
     return render_template('register.html', form=form)
