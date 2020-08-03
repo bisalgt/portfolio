@@ -9,6 +9,8 @@ from wtforms import StringField, TextAreaField, FileField, SubmitField
 from wtforms.validators import DataRequired, InputRequired
 from flask_wtf.file import FileField, FileRequired, FileAllowed
 
+from db_conn import get_db, close_db
+
 
 app = Flask(__name__)
 
@@ -31,14 +33,23 @@ def create_post():
     form = PostForm()
     if form.validate_on_submit():
         title = form.title.data
+        cur, conn = get_db()
         content = form.content.data
-        print(title, content)
+
+        cur.execute('INSERT INTO posts (title, content ) VALUES (%s, %s)', (title, content))
+        conn.commit()
+        conn.close()
         return redirect(url_for('home'))
     return render_template('create_post.html', form=form)
 
 
 @app.route('/update', methods=['GET', 'POST'])
 def update_post():
+    pass
+
+
+@app.route('/id', methods=['GET', 'POST'])
+def detail_post():
     pass
 
 
