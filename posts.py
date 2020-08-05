@@ -43,14 +43,37 @@ def create_post():
     return render_template('create_post.html', form=form)
 
 
-@app.route('/update', methods=['GET', 'POST'])
-def update_post():
-    pass
+@app.route('/<int:id>/update', methods=['GET', 'POST'])
+def update_post(id):
+    print(dir(request))
+    return f'the id is {id}'
+    
 
 
 @app.route('/id', methods=['GET', 'POST'])
 def detail_post():
     pass
+
+
+
+
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    print('here get')
+    if request.method=='POST':
+        print('inside post')
+        print(request.form)
+        name = request.form['name']
+        email = request.form['email']
+        password = generate_password_hash(request.form['password'])
+        confirm_password = check_password_hash(password, request.form['confirm_password'])
+        print(password, confirm_password)
+        if not confirm_password:
+            return 'password didnot match'
+        print(name, email, password)
+    return render_template('user/register.html')
+
 
 
 
