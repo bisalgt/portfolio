@@ -1,7 +1,7 @@
 #! /home/bishal/Projects/portfolio/env/bin/python
 
 
-from flask import Flask, render_template, redirect, url_for, request
+from flask import Flask, render_template, redirect, url_for, request, session
 
 
 from flask_wtf import FlaskForm
@@ -25,6 +25,7 @@ class PostForm(FlaskForm):
 
 @app.route('/')
 def home():
+    print(session)
     return 'home page'
 
 
@@ -73,6 +74,26 @@ def register():
             return 'password didnot match'
         print(name, email, password)
     return render_template('user/register.html')
+
+
+users = {'bishal':'key123', 'bibek': 'keg321'}
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method=="POST":
+        print(session)
+        print(request.form.get('username'))
+        print(dir(request.form))
+        if request.form['username'] in users:
+            if request.form['password'] == users[request.form['username']]:
+                print('VALID')
+                session['username'] = request.form.get('username')
+            else:
+                print('NOT VALID')
+            print(session)
+        return redirect(url_for('home'))
+    return render_template('login.html')
+    
 
 
 
