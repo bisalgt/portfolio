@@ -1,2 +1,5 @@
 env/
 __pycache__/
+js/node_modules
+js/moz-todo-react/
+node_modules/
