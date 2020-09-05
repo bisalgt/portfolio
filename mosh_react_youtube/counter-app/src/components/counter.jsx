@@ -2,38 +2,39 @@ import React, { Component } from "react";
 
 class Counter extends Component {
   state = {
-    count: 1,
-    tags: ["tag1", "tag2", "tag3"],
+    count: 0,
+    tags: [],
   };
-  //   styles = {
-  //     fontSize: "10px",
-  //     fontWeight: "bold",
-  //   };
+  constructor() {
+    super();
+    this.handleIncrement = this.handleIncrement.bind(this);
+  }
+
+  handleIncrement() {
+    // console.log(this);
+    console.log("INcrement clicked", this.state.count);
+  }
+
   render() {
-    let classes = this.getBadgeClasses();
     return (
       <div>
-        <span className={classes}>{this.formatCount()}</span>
-        <button className="btn btn-secondary btn-sm">Increment</button>
-        <ul>
-          {this.state.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+        <span className={this.badgeClass()}>{this.formatCount()}</span>
+        <button
+          onClick={this.handleIncrement}
+          className="btn btn-secondary btn-sm"
+        >
+          Increment
+        </button>
       </div>
     );
   }
-
-  getBadgeClasses() {
+  formatCount() {
+    return this.state.count === 0 ? "Zero" : this.state.count;
+  }
+  badgeClass() {
     let classes = "badge m-2 badge-";
     classes += this.state.count === 0 ? "warning" : "primary";
     return classes;
-  }
-
-  formatCount() {
-    const { count } = this.state;
-    console.log(count);
-    return count === 0 ? "Zero" : count;
   }
 }
 
