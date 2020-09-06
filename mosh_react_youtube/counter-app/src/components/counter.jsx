@@ -25,7 +25,7 @@ class Counter extends Component {
 
         <button
           onClick={() => {
-            this.props.onDecrement(this.props.counter);
+            this.props.onDecrement(this.props.counter)   ;
           }}
           className="btn btn-secondary btn-sm"
         >
