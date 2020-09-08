@@ -9,7 +9,7 @@ class NavBar extends Component {
         <a className="navbar-brand" href="#">
           Navbar
         </a>
-        <span className="badge badge-primary m-1 p-3">
+        <button onClick={() => {this.props.onShowCartItems()}} className="btn btn-primary m-1 p-3">
           <svg
             width="2em"
             height="2em"
@@ -24,7 +24,7 @@ class NavBar extends Component {
             />
           </svg>
           <span className="p-2 cartText">{this.props.Length}</span>
-        </span>
+        </button>
       </nav>
     );
   }

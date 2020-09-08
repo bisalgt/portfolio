@@ -16,6 +16,7 @@ class App extends Component {
       { id: 4, value: 1 },
     ],
     cartItems: [],
+    showCartItems: { value: false },
   };
 
   handleIncrement = (product) => {
@@ -46,38 +47,87 @@ class App extends Component {
   AddToCart = (item) => {
     console.log("add to cart", item);
     const cartItems = [...this.state.cartItems];
-    cartItems.length > 0 ? (cartItems.map((cartItem) =>
-    cartItem !== item
-      ? cartItems.push(item)
-      : console.log("its already matched")
-  )) : console.log('zero length');
+    if (cartItems.length === 0) {
+      cartItems.push(item);
+    }
+    for (let i = 0; i < cartItems.length; i++) {
+      if (cartItems[i] === item) {
+        break;
+      }
+      if (i === cartItems.length - 1) {
+        cartItems.push(item);
+      }
+    }
     this.setState({ cartItems });
     console.log(cartItems);
   };
   LengthCart = () => {
     console.log(this.state.cartItems);
   };
-  render() {
+  showCart = () => {
+    const showCartItems = this.state.showCartItems;
+    showCartItems.value = true;
+    this.setState({ showCartItems });
+  };
+  showAllItems = () => {
+    const showCartItems = this.state.showCartItems;
+    showCartItems.value = false;
+    this.setState({ showCartItems });
+  };
+  MainBody = () => {
     return (
-      <React.Fragment>
-        <NavBar Length={this.state.cartItems.length} />
-        <button
-          onClick={() => {
-            this.LengthCart();
-          }}
-          className="btn btn-success btn-lg m-3 p-3"
-        >
-          CartITemss
-        </button>
-        <Background />
-        <Item
-          items={this.state.items}
-          onIncrement={this.handleIncrement}
-          onDecrement={this.handleDecrement}
-          onAddToCart={this.AddToCart}
-        />
-      </React.Fragment>
+      <Item
+        items={this.state.items}
+        onIncrement={this.handleIncrement}
+        onDecrement={this.handleDecrement}
+        onAddToCart={this.AddToCart}
+      />
     );
+  };
+
+  render() {
+    console.log(this.state.showCartItems);
+    if (!this.state.showCartItems.value) {
+      return (
+        <React.Fragment>
+          <NavBar
+            Length={this.state.cartItems.length}
+            onShowCartItems={this.showCart}
+          />
+          <Background />
+          {this.MainBody()}
+        </React.Fragment>
+      );
+    } else {
+      return (
+        <React.Fragment>
+          <NavBar
+            Length={this.state.cartItems.length}
+            onShowCartItems={this.showCart}
+          />
+          <Background />
+          <h1>
+            {" "}
+            cart itemss{" "}
+            <button
+              onClick={() => {
+                this.showAllItems();
+              }}
+              className="btn btn-primary btn-sm m-2 p-2"
+            >
+              show home
+            </button>
+          </h1>
+          <ul>
+            {this.state.cartItems.map((item) => (
+              <li>
+                {item.id} ---- {item.value}{" "}
+              </li>
+            ))}
+          </ul>
+        </React.Fragment>
+      );
+    }
   }
 }
 
