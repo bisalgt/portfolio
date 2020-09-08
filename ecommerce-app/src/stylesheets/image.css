@@ -1,0 +1,46 @@
+.ImageItem {
+  max-width: 100%;
+  height: auto;
+  padding: 5px;
+  padding-left: 10px;
+  padding-right: 1opx;
+}
+
+.BlockMargin {
+  /* margin: 1px; */
+  padding: 30px;
+  border: 2px solid green;
+  background-color: chartreuse;
+}
+
+.Block {
+  background-color: crimson;
+}
+
+.BackgroundImage {
+  background-image: url("../background.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: cover;
+  height: 50vh;
+  position: relative;
+}
+
+.BackgroundContent {
+  position: absolute;
+  top: 60%;
+  right: 40%;
+  left: 40%;
+  bottom: 40%;
+}
+
+.NavStyle {
+  color: black;
+}
+
+.cartText {
+    height: 15px;
+    width: auto;
+}
+
