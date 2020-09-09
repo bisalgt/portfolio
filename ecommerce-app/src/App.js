@@ -7,6 +7,10 @@ import Item from "./components/item";
 import Background from "./components/backgroundimg";
 import { render } from "@testing-library/react";
 
+import Form from "./components/forms";
+
+import Footer from "./components/footer";
+
 class App extends Component {
   state = {
     items: [
@@ -96,6 +100,8 @@ class App extends Component {
           />
           <Background />
           {this.MainBody()}
+          <Form />
+          <Footer />
         </React.Fragment>
       );
     } else {
@@ -125,6 +131,7 @@ class App extends Component {
               </li>
             ))}
           </ul>
+          <Footer />
         </React.Fragment>
       );
     }

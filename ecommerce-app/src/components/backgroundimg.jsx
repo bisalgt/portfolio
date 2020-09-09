@@ -4,7 +4,7 @@ import {
   BackgroundImage,
   BackgroundContent,
   Box,
-  NavStyle  
+  NavStyle,
 } from "../stylesheets/image.css";
 
 class Background extends Component {
@@ -15,8 +15,11 @@ class Background extends Component {
         <div className="container-fluid BackgroundImage">
           <div className="BackgroundContent">
             <div className="text-center Box">
-              <p>this is paragraph</p>
-              <button className="btn btn-primary btn-sm m-2">show more</button>
+              <p>
+                This is a wider card with supporting text below as a natural
+                lead.
+              </p>
+              <button className="btn btn-secondary btn-sm m-2">show more</button>
             </div>
           </div>
         </div>
