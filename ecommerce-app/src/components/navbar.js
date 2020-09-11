@@ -7,9 +7,14 @@ class NavBar extends Component {
     return (
       <nav className="navbar navbar-light bg-light">
         <a className="navbar-brand" href="#">
-          Navbar
+          Home
         </a>
-        <button onClick={() => {this.props.onShowCartItems()}} className="btn btn-primary m-1 p-3">
+        <button
+          onClick={() => {
+            this.props.onShowCartItems();
+          }}
+          className="btn btn-primary m-1 p-3"
+        >
           <svg
             width="2em"
             height="2em"

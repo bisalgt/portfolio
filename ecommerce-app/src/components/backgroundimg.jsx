@@ -25,16 +25,16 @@ class Background extends Component {
         </div>
         <nav className="nav nav-justified NavStyle">
           <a className="nav-item nav-link" href="#">
-            Active
+            Accesories
           </a>
           <a className="nav-item nav-link" href="#">
-            Link
+            Handsets
           </a>
           <a className="nav-item nav-link" href="#">
-            Link
+            Consumables
           </a>
           <a className="nav-item nav-link " href="#">
-            Disabled
+            Medicines
           </a>
         </nav>
       </React.Fragment>
