@@ -1,0 +1,10 @@
+<h1>Deatail pageee</h1>
+
+{% if request.user.is_authenticated %}
+<p>{{user.username }}</p>
+<p>{{user.email }}</p>
+<p>{{user.first_name }}</p>
+<p>{{user.last_name }}</p>
+<a href="{% url 'home' %}">Home page</a>
+
+{% endif %}
