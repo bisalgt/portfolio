@@ -36,6 +36,7 @@ def user_register(request):
     if request.method == 'POST':
         form = CustomUserCreationForm(request.POST)
         if form.is_valid():
+            print(request.POST)
             form.save()
             print('user registerd successfully')
             return redirect(reverse('login'))

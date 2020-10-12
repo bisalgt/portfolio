@@ -1,13 +1,30 @@
 from django.http import HttpResponse
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import render, redirect
-from .forms import UserCreateForm, UserChForm
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
 
+from .forms import UserCreateForm, UserChForm, PhoneForm
+from .models import Phone
+
 
 def home_page_view(request):
+    print(Phone.objects.all())
     return render(request, 'home.html')
+
+
+def phone_save(request):
+    form = PhoneForm()
+    if request.method=='POST':
+        form = PhoneForm(request.POST)
+        print(form)
+        if form.is_valid():
+            print('valid', request.POST['phone_number'], type(request.POST['phone_number']))
+            form.save()
+            return redirect(reverse('home'))
+        else:
+            print('Not valid')
+    return render(request, 'phone_save.html', {'form': form})
 
 
 def register(request):
